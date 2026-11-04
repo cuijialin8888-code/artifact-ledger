@@ -1,0 +1,15 @@
+{
+  "name": "artifact-ledger",
+  "version": "0.1.0",
+  "description": "Portable SHA-256 folder manifests and offline integrity reports. Zero runtime dependencies.",
+  "type": "module",
+  "bin": { "artifact-ledger": "bin/artifact-ledger.js" },
+  "exports": "./src/ledger.js",
+  "files": ["bin", "src", "README.md", "README.zh-CN.md", "LICENSE"],
+  "scripts": { "test": "node --test", "check": "node --check bin/artifact-ledger.js && node --check src/ledger.js && node --check src/report.js" },
+  "engines": { "node": ">=22" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/cuijialin8888-code/artifact-ledger.git" },
+  "keywords": ["sha256", "checksum", "manifest", "research-data", "file-integrity", "cli"],
+  "author": "cuijialin8888-code"
+}

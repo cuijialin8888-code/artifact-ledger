@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "algorithm": "sha256",
+  "excludes": [
+    ".git",
+    "node_modules"
+  ],
+  "files": [
+    {
+      "path": "attachment.txt",
+      "bytes": 53,
+      "sha256": "a06148523a86fb7327956afdac84563deae6d0d188aa70826f09a87000d7363c"
+    },
+    {
+      "path": "measurements.txt",
+      "bytes": 26,
+      "sha256": "adfb3aa445499a311e86562bc7563b95991b03e5177a301b6c581f0b6af3aaca"
+    },
+    {
+      "path": "notes.txt",
+      "bytes": 58,
+      "sha256": "db812bd6d3fc9008f4a93ff1bdd8f48d426425b84553a115ab2c478d270543f8"
+    }
+  ],
+  "skipped": []
+}
