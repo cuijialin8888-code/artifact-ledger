@@ -110,6 +110,20 @@ test('rejects malformed metadata, duplicate paths and hidden manifest entries', 
   assert.throws(() => compareManifests(baseline, { ...baseline, excludes: ['other'] }), /different exclusion/);
 });
 
+test('skipped paths must be unique across the manifest and respect exclusions', () => {
+  const manifest = {
+    version: 1, algorithm: 'sha256', excludes: ['tmp'],
+    files: [{ path: 'data', bytes: 0, sha256: '0'.repeat(64) }],
+    skipped: [{ path: 'tmp-link', reason: 'symlink' }],
+  };
+  assert.equal(validateManifest(manifest), manifest);
+  for (const path of ['data', 'tmp-link', 'tmp/cache', 'nested/.git/link']) {
+    const skipped = [...manifest.skipped, { path, reason: 'special-file' }];
+    assert.throws(() => validateManifest({ ...manifest, skipped }),
+      /Duplicate manifest path|Manifest file is excluded/);
+  }
+});
+
 test('reads a UTF-8 BOM manifest', async t => {
   const { base, root } = await fixture(t);
   const file = path.join(base, 'manifest.json');
