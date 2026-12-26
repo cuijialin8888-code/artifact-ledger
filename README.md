@@ -110,7 +110,7 @@ const result = await check('./dataset', baseline);
 console.log(result.status); // clean | changed
 ```
 
-The version-1 JSON manifest stores `version`, `algorithm`, `excludes`, `files`, and `skipped`. Each file has `path`, `bytes`, and `sha256`. File lists and rules are sorted, and no timestamp or absolute root is recorded. The same quiet folder and exclusion rules produce the same serialized manifest. Validation rejects unsafe paths, invalid digests/sizes, duplicate file paths, and entries that contradict exclusions. API exports also include `readManifest`, `validateManifest`, `compareManifests`, `normalizeExcludes`, and `validatePath`.
+The version-1 JSON manifest stores `version`, `algorithm`, `excludes`, `files`, and `skipped`. Each file has `path`, `bytes`, and `sha256`. File lists and rules are sorted, and no timestamp or absolute root is recorded. The same quiet folder and exclusion rules produce the same serialized manifest. Validation rejects unsafe paths and invalid digests or sizes. Paths must be unique across `files` and `skipped` and respect the exclusion rules. API exports also include `readManifest`, `validateManifest`, `compareManifests`, `normalizeExcludes`, and `validatePath`.
 
 ## Development
 

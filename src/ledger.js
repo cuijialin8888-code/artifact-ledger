@@ -86,19 +86,22 @@ export function validateManifest(manifest) {
   }
   const excludes = normalizeExcludes(manifest.excludes);
   const seen = new Set();
+  function registerPath(name) {
+    validatePath(name);
+    if (seen.has(name)) throw new Error(`Duplicate manifest path: ${name}`);
+    if (excluded(name, excludes)) throw new Error(`Manifest file is excluded: ${name}`);
+    seen.add(name);
+  }
   for (const file of manifest.files) {
     if (!file || !Number.isSafeInteger(file.bytes) || file.bytes < 0
         || typeof file.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(file.sha256)) {
       throw new Error('Invalid file entry in manifest.');
     }
-    validatePath(file.path);
-    if (seen.has(file.path)) throw new Error(`Duplicate manifest path: ${file.path}`);
-    if (excluded(file.path, excludes)) throw new Error(`Manifest file is excluded: ${file.path}`);
-    seen.add(file.path);
+    registerPath(file.path);
   }
   for (const item of manifest.skipped) {
     if (!item || !['symlink', 'special-file'].includes(item.reason)) throw new Error('Invalid skipped entry.');
-    validatePath(item.path);
+    registerPath(item.path);
   }
   return manifest;
 }
